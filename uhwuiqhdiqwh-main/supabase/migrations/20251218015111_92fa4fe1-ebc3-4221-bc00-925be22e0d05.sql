@@ -1,0 +1,18 @@
+-- Allow admins to view all profiles
+CREATE POLICY "Admins can view all profiles"
+ON public.profiles
+FOR SELECT
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- Allow admins to view all roles
+CREATE POLICY "Admins can view all roles"
+ON public.user_roles
+FOR SELECT
+USING (public.has_role(auth.uid(), 'admin'));
+
+-- Allow admins to update any user's role
+CREATE POLICY "Admins can update roles"
+ON public.user_roles
+FOR UPDATE
+USING (public.has_role(auth.uid(), 'admin'))
+WITH CHECK (public.has_role(auth.uid(), 'admin'));
